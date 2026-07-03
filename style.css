@@ -1,0 +1,267 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #050505;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: "Fira Code", monospace;
+  overflow: hidden;
+}
+
+.stage {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Scanline effect */
+.scanline {
+  position: fixed;
+  width: 100%;
+  height: 100px;
+  z-index: 10;
+  pointer-events: none;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  opacity: 0.1;
+  bottom: 100%;
+  animation: scanline 10s linear infinite;
+}
+
+@keyframes scanline {
+  0% { bottom: 100%; }
+  100% { bottom: -100px; }
+}
+
+/* Console stage */
+.console {
+  width: 100%;
+  max-width: 42rem;
+  padding: 2rem;
+  font-size: clamp(0.875rem, 2vw, 1rem);
+}
+
+.console-line {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.label {
+  color: rgba(255, 143, 177, 0.6);
+}
+
+.typewriter::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: #ff4d6d;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  from, to { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+.status {
+  color: #4ade80;
+}
+
+.actions {
+  padding-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  animation: fadeIn 0.5s ease;
+}
+
+.hint {
+  color: rgba(255, 255, 255, 0.4);
+  font-style: italic;
+}
+
+.decrypt-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid rgba(255, 77, 109, 0.3);
+  background: rgba(255, 77, 109, 0.05);
+  color: #ff8fb1;
+  font-family: inherit;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.decrypt-btn:hover {
+  background: rgba(255, 77, 109, 0.1);
+}
+
+.decrypt-btn:hover .lock {
+  transform: rotate(12deg);
+}
+
+.decrypt-btn:hover .lock-shackle {
+  transform: translateY(-1px);
+}
+
+.lock {
+  display: inline-flex;
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+
+.lock svg {
+  width: 100%;
+  height: 100%;
+}
+
+.lock-shackle {
+  stroke: #ff8fb1;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  transition: transform 0.3s ease;
+  transform-origin: 12px 10px;
+}
+
+.lock-body {
+  stroke: #ff4d6d;
+  stroke-width: 1.75;
+  fill: rgba(255, 77, 109, 0.12);
+}
+
+.lock-keyhole {
+  stroke: #ff8fb1;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.cursor {
+  width: 2px;
+  height: 1em;
+  background: #ff4d6d;
+  animation: blink 1s step-end infinite;
+}
+
+.click-hint {
+  font-size: 0.625rem;
+  color: rgba(255, 255, 255, 0.2);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+#console-stage.ready {
+  cursor: pointer;
+}
+
+/* Reveal stage */
+#heart-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.reveal-text {
+  position: relative;
+  z-index: 20;
+  text-align: center;
+  opacity: 0;
+  transform: scale(0.8);
+  animation: revealText 1.5s ease 3s forwards;
+}
+
+@keyframes revealText {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.reveal-text h2 {
+  color: #ff4d6d;
+  font-size: 1.25rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 10px rgba(255, 77, 109, 0.5),
+    0 0 20px rgba(255, 77, 109, 0.3);
+  margin-bottom: 0.5rem;
+}
+
+.divider {
+  width: 3rem;
+  height: 1px;
+  background: rgba(255, 77, 109, 0.3);
+  margin: 0 auto 2rem;
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.2);
+  font-family: inherit;
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.back-btn:hover {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.overlay {
+  position: absolute;
+  font-size: 0.625rem;
+  color: rgba(255, 255, 255, 0.1);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  pointer-events: none;
+}
+
+.top-left {
+  top: 2rem;
+  left: 2rem;
+  line-height: 1.6;
+}
+
+.bottom-right {
+  bottom: 2rem;
+  right: 2rem;
+}

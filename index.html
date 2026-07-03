@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scanline"></div>
+
+  <div id="console-stage" class="stage">
+    <div class="console">
+      <div class="console-line">
+        <span class="label">[system]</span>
+        <span id="typewriter" class="typewriter"></span>
+      </div>
+      <div class="console-line status-line">
+        <span class="label">[status]</span>
+        <span id="status" class="status hidden">READY</span>
+      </div>
+      <div id="actions" class="actions hidden">
+        <p class="hint">&gt; One encrypted package found for you.</p>
+        <button id="decrypt-btn" type="button" class="decrypt-btn">
+          <span class="lock" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path class="lock-shackle" d="M7 10V7a5 5 0 0 1 10 0v3" />
+              <rect class="lock-body" x="5" y="10" width="14" height="11" rx="1.5" />
+              <circle class="lock-keyhole" cx="12" cy="15" r="1.5" />
+              <path class="lock-keyhole" d="M12 16.5v2.5" />
+            </svg>
+          </span>
+          <span>Decrypt Message</span>
+          <span class="cursor"></span>
+        </button>
+        <p class="click-hint">(or just click anywhere)</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="reveal-stage" class="stage hidden">
+    <canvas id="heart-canvas"></canvas>
+    <div class="reveal-text">
+      <h2>Decrypted</h2>
+      <div class="divider"></div>
+      <button id="back-btn" type="button" class="back-btn">Re-encrypt</button>
+    </div>
+    <div class="overlay top-left">
+      <div>ln: 420</div>
+      <div>id: 0xDEADBEEF</div>
+      <div>type: organic_emotion</div>
+    </div>
+    <div class="overlay bottom-right">heart_reveal // success</div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
